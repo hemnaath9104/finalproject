@@ -1,22 +1,11 @@
-require("@nomicfoundation/hardhat-toolbox");
-require("dotenv").config();
-
-// THIS IS THE MISSING PART: Defining the "accounts" task
-task("accounts", "Prints the list of accounts", async (taskArgs, hre) => {
-  const accounts = await hre.ethers.getSigners();
-
-  for (const account of accounts) {
-    console.log(account.address);
-  }
-});
+require("@nomicfoundation/hardhat-ethers");
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
-  solidity: "0.8.24",
+  solidity: "0.8.19", // Make sure this matches your contract's pragma
   networks: {
-    ganache: {
-      url: "http://127.0.0.1:7545",
-      chainId: 1337,
+    localhost: {
+      url: "http://127.0.0.1:7545", // This tells Hardhat to talk to Ganache!
     },
   },
 };
