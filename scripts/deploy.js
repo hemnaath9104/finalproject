@@ -1,25 +1,21 @@
 const hre = require("hardhat");
 
 async function main() {
-  console.log("Deploying HospitalRecord contract...");
+  console.log("Deploying MedicalRecordV2 contract...");
 
-  // 1. Get the Contract Factory
-  const HospitalRecord = await hre.ethers.getContractFactory("HospitalRecord");
+  // Fetch the compiled contract
+  const MedicalRecord = await hre.ethers.getContractFactory("MedicalRecordV2");
+  
+  // Deploy the contract
+  const medicalRecord = await MedicalRecord.deploy();
+  
+  // Wait for it to be mined (Ethers v6 syntax)
+  await medicalRecord.waitForDeployment();
 
-  // 2. Deploy the Contract
-  const hospitalRecord = await HospitalRecord.deploy();
-
-  // 3. Wait for the deployment transaction to be mined
-  await hospitalRecord.waitForDeployment();
-
-  // 4. Get the deployed address
-  const address = await hospitalRecord.getAddress();
-
-  console.log("----------------------------------------------------");
-  console.log("✅ Contract Deployed Successfully!");
-  console.log("📜 Contract Address:", address);
-  console.log("----------------------------------------------------");
-  console.log("⚠️  SAVE THIS ADDRESS!");
+  // Get the deployed address
+  const targetAddress = await medicalRecord.getAddress();
+  
+  console.log(`✅ MedicalRecordV2 successfully deployed to: ${targetAddress}`);
 }
 
 main().catch((error) => {
